@@ -1,0 +1,131 @@
+/* Resetovanje osnovnih podešavanja */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center; /* Ovo ostaje za horizontalno centriranje */
+    align-items: flex-start; /* Ovo pomera sadržaj nagore */
+    padding-top: 15vh;      /* Ovo je razmak od vrha ekrana (15% visine ekrana) */
+    overflow: hidden;
+    background-color: #000;
+}
+
+/* Slider za pozadinske slike */
+/* Slider za pozadinske slike - OPTIMIZOVANO ZA USPRAVNE SLIKE */
+.background-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover; /* Slika će lepo popuniti ceo ekran */
+    background-position: center center; /* Fokus ostaje tačno na sredini slike */
+    background-repeat: no-repeat;
+    transition: background-image 1.5s ease-in-out;
+    z-index: 1;
+}
+
+/* Efekat zatamnjenja preko celog ekrana da bi tekst bolje došao do izražaja */
+.background-slider::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); 
+}
+
+/* Centralni fensi i transparentni div (Glassmorphism efekat) */
+/* Centralni fensi i transparentni div */
+/* Centralni fensi div BEZ ZAMUĆENJA */
+.card {
+    position: relative;
+    z-index: 2;
+    width: 85%;
+    max-width: 400px;
+    padding: 40px 30px;
+    
+    /* PROMENA: Uklonili smo blur i stavili čistu boju */
+    background: rgba(0, 0, 0, 0.4); /* Polu-providna crna pozadina bez zamućenja */
+    backdrop-filter: none; /* Ovo eksplicitno isključuje zamućenje */
+    -webkit-backdrop-filter: none;
+    
+    border: 1px solid rgba(255, 255, 255, 0.2); 
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: fadeInCard 1.5s ease-out;
+}
+
+/* Opcionalno: ako želiš da boks bude još providniji, smanji 0.4 na 0.2 ili 0.3 */
+
+/* Opcionalno: ako želiš da tekst bude još uočljiviji jer je pozadina providna,
+   možeš dodati blagu senku na sam tekst: */
+/* Font je već Montserrat (odličan za razvučen izgled) */
+
+/* Stil za datum - razvučen i elegantan */
+.date {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    letter-spacing: 6px; /* Povećali smo razmak da deluje otmeno */
+    margin-bottom: 20px;
+    font-weight: 300;
+    text-transform: uppercase;
+}
+
+/* Glavni tekst - moderan, krupniji i razvučen */
+h1 {
+    color: #ffffff;
+    font-size: 1.6rem; 
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 3px; /* Ovo daje taj moderan "razvučen" efekat */
+    text-transform: uppercase;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Glavni tekst velikim modernim slovima */
+
+
+/* Srce koje pulsira na dnu */
+.heart {
+    font-size: 1.8rem;
+    margin-top: 20px;
+    animation: pulse 1.5s infinite;
+}
+
+/* Animacija za pojavljivanje kartice */
+@keyframes fadeInCard {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animacija za kucanje srca */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+/* Prilagođavanje za ultra male ekrane */
+@media (max-width: 360px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+    .card {
+        padding: 30px 20px;
+    }
+}
